@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludConecta — Gestión de Citas Médicas</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">SaludConecta</h1>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-btn active" data-target="vista-inicio">1. Inicio y Orientación</button></li>
+          <li><button type="button" class="nav-btn" data-target="vista-formulario">2. Agendar Cita</button></li>
+          <li><button type="button" class="nav-btn" data-target="vista-resumen">3. Resumen</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- VISTA 1: INICIO Y ORIENTACIÓN -->
+    <section id="vista-inicio" class="view active-view" aria-labelledby="titulo-inicio">
+      <h2 id="titulo-inicio">Bienvenido a SaludConecta</h2>
+      <p class="subtitle">Agenda tu atención médica de forma rápida, clara y accesible.</p>
+
+      <!-- Acceso rápido para usuario frecuente (Heurística 7: Eficiencia) -->
+      <article class="card quick-access-card">
+        <h3>Acceso rápido</h3>
+        <p>¿Necesitas continuar con tu tratamiento habitual sin llenar todo desde cero?</p>
+        <button type="button" id="btn-repetir-cita" class="btn-primary">
+          Repetir última cita: Fisioterapia (Lunes 10:00 AM)
+        </button>
+      </article>
+
+      <!-- Asistente Orientativo IA (Human-AI Interaction) -->
+      <article class="card ai-card" aria-labelledby="titulo-ia">
+        <div class="badge-ia">Asistente Orientativo con IA</div>
+        <h3 id="titulo-ia">¿No sabes qué especialidad elegir?</h3>
+        <p class="ai-disclaimer" role="note">
+          <strong>Aviso importante:</strong> Soy un asistente de orientación inicial. Mis sugerencias pueden contener errores y <strong>no reemplazan un diagnóstico médico profesional</strong>.
+        </p>
+
+        <div class="form-group">
+          <label for="sintomas-input">Describe brevemente tus síntomas o malestar:</label>
+          <input type="text" id="sintomas-input" placeholder="Ej. Dolor de espalda al cargar peso, fiebre o dolor de muela">
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="btn-analizar-sintomas" class="btn-primary">Obtener orientación</button>
+          <button type="button" id="btn-ir-manual" class="btn-secondary">Elegir especialidad manualmente</button>
+        </div>
+
+        <!-- Resultado de IA con explicabilidad y control -->
+        <div id="ai-resultado" class="ai-result hidden" role="region" aria-live="polite">
+          <p class="ai-tag">Sugerido por IA</p>
+          <h4 id="ai-especialidad">Especialidad recomendada</h4>
+          <p id="ai-explicacion" class="ai-reason"></p>
+          <div class="button-row">
+            <button type="button" id="btn-aceptar-ia" class="btn-primary">Aceptar sugerencia y agendar</button>
+            <button type="button" id="btn-descartar-ia" class="btn-secondary">Descartar sugerencia</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VISTA 2: FORMULARIO DE RESERVA -->
+    <section id="vista-formulario" class="view hidden" aria-labelledby="titulo-form">
+      <p class="step-indicator">Paso 2 de 3: Datos de la reserva</p>
+      <h2 id="titulo-form">Completa los datos de tu cita</h2>
+
+      <form id="cita-form" class="card" novalidate>
+        <fieldset class="fieldset-group">
+          <legend>Selecciona la especialidad médica *</legend>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="especialidad" value="Medicina General" checked>
+              <span>Medicina General</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="especialidad" value="Fisioterapia">
+              <span>Fisioterapia</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="especialidad" value="Traumatología">
+              <span>Traumatología</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="especialidad" value="Odontología">
+              <span>Odontología</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="nombre">Nombre completo del paciente *</label>
+          <input type="text" id="nombre" name="nombre" aria-describedby="error-nombre" placeholder="Ej. María Fernanda López">
+          <p id="error-nombre" class="error-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo electrónico de confirmación *</label>
+          <input type="email" id="correo" name="correo" aria-describedby="error-correo" placeholder="Ej. maria@ejemplo.com">
+          <p id="error-correo" class="error-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fecha">Fecha de la cita *</label>
+            <input type="date" id="fecha" name="fecha" aria-describedby="error-fecha">
+            <p id="error-fecha" class="error-msg" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="horario">Horario disponible *</label>
+            <select id="horario" name="horario">
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="05:00 PM">05:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="btn-volver-inicio" class="btn-secondary">Volver al inicio</button>
+          <button type="submit" class="btn-primary">Revisar resumen de cita</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- VISTA 3: RESUMEN EDITABLE Y CONFIRMACIÓN -->
+    <section id="vista-resumen" class="view hidden" aria-labelledby="titulo-resumen">
+      <p class="step-indicator">Paso 3 de 3: Verificación final</p>
+      <h2 id="titulo-resumen">Revisa los datos antes de confirmar</h2>
+
+      <article class="card summary-card">
+        <h3>Resumen de tu reserva</h3>
+        <dl class="summary-list">
+          <div class="summary-item">
+            <dt>Paciente:</dt>
+            <dd id="res-nombre">—</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Correo:</dt>
+            <dd id="res-correo">—</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Especialidad:</dt>
+            <dd id="res-especialidad">—</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Fecha y hora:</dt>
+            <dd id="res-fecha-hora">—</dd>
+          </div>
+        </dl>
+
+        <div id="acciones-resumen" class="button-row">
+          <button type="button" id="btn-editar-cita" class="btn-secondary">Editar datos</button>
+          <button type="button" id="btn-confirmar-cita" class="btn-primary">Confirmar cita médica</button>
+        </div>
+
+        <!-- Región de estado accesible (WCAG + Nielsen H1) -->
+        <div id="estado-confirmacion" class="success-banner hidden" role="status" aria-live="polite"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SaludConecta © 2026 — Prototipo accesible diseñado bajo criterios HCI y WCAG 2.2.</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
